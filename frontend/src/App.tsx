@@ -15,6 +15,7 @@ function App() {
 
   async function handleSubmit(req: TripRequest) {
     setLoading(true);
+    setPlan(null); // clear stale plan so a failure doesn't leave an old map on screen
     try {
       const result = await planTrip(req);
       setPlan(result);

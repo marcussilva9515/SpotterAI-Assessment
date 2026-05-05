@@ -16,6 +16,8 @@ venv/
 env/
 .venv/
 ENV/
+deploy.md
+LOOM_SCRIPT.md
 
 # Django
 *.sqlite3

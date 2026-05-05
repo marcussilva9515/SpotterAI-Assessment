@@ -72,8 +72,10 @@ def route(points: Iterable[Geocode]) -> Route:
     if not key:
         return _mock_route(pts)
     try:
+        # driving-car works on every ORS plan tier; driving-hgv requires an upgraded account
+        # and returns 404 on the free standard plan.
         r = requests.post(
-            "https://api.openrouteservice.org/v2/directions/driving-hgv/geojson",
+            "https://api.openrouteservice.org/v2/directions/driving-car/geojson",
             headers={"Authorization": key, "Content-Type": "application/json"},
             json={"coordinates": [[p.lon, p.lat] for p in pts]},
             timeout=15,
